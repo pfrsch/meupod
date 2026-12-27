@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MeuPod</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b1c1f">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/playlists.css"></head><body>
+<div id="pod"><div id="scr"><header><span id="ttl"></span><button id="mais" aria-label="Opções da playlist" hidden>⋯</button><span id="st"></span></header><div id="view"></div></div>
+<div id="wheel"><b style="left:50%;top:13%">MENU</b><b style="left:86%;top:50%">⏭</b><b style="left:14%;top:50%">⏮</b><b style="left:50%;top:87%">⏯</b><button id="ok" aria-label="Selecionar (segure para opções)"></button></div></div>
+<input id="file" type="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.oga,.opus,.weba,.aif,.aiff,.mp4,.m4v,.mov,.webm" multiple hidden><audio id="au" preload="auto"></audio>
+<script src="js/autorais.js"></script><script src="js/player.js"></script><link rel="stylesheet" href="css/personalizar.css">
+<div id="par"></div><nav id="bar"><button class="bt" id="bp" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button class="bt" id="bn" aria-label="Anotações" title="Anotações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/></svg></button></nav>
+<dialog class="sh" id="dp"><button data-x aria-label="Fechar">✕</button>
+<h3>Temas</h3><div class="l" id="temas"></div>
+<h3>Meu tema</h3><div class="l" id="cores"></div><div class="l"><button id="sv">Salvar tema</button><button id="rs">Voltar ao padrão</button></div>
+<h3>Stickers</h3><div class="l" id="stks"></div><input type="file" accept="image/*" id="img" hidden>
+<h3>Chaveiro</h3><div class="l" id="keys"></div>
+<h3>Movimento</h3><div class="l"><button id="mv"></button></div></dialog>
+<dialog class="sh" id="dn"><button data-x aria-label="Fechar">✕</button><h3>Bloco de anotações</h3><textarea id="pad" placeholder="Pensamentos, reflexões..."></textarea>
+<h3>Post-its</h3><div class="l" id="cps"></div><div id="posts"></div></dialog>
+<script src="js/personalizar.js"></script>
+<link rel="stylesheet" href="css/paineis.css"><link rel="stylesheet" href="css/midia.css">
+<dialog class="sh" id="de"><button data-c aria-label="Fechar">✕</button><h3>Editar informações</h3><label>Título<input id="e1"></label><label>Artista<input id="e2"></label><label>Álbum<input id="e3"></label><label>Capa<input id="e4" type="file" accept="image/*"></label><h3></h3><button id="es" class="bt">Salvar</button></dialog>
+<dialog class="sh" id="dz"><button data-c aria-label="Fechar">✕</button><h3>Equalizador</h3><div id="eqa"><button id="eon"></button><button id="esv">Salvar ajuste</button></div><h3></h3><div id="bands"></div><h3>Predefinições</h3><div id="pres"></div><p><small>Com o equalizador ligado, alguns celulares (principalmente iPhone) param o som com a tela apagada. Para ouvir assim, desligue e reabra o app.</small></p></dialog>
+<dialog id="dv"><video id="vd" controls playsinline></video><p><button class="bt" id="vp">Anterior</button><button class="bt" id="vx">Fechar</button><button class="bt" id="vn">Próximo</button></p></dialog>
+<script src="js/midia.js"></script>
+<link rel="stylesheet" href="css/menus.css"><script src="js/extras.js"></script><script src="js/controles.js"></script></body></html>
