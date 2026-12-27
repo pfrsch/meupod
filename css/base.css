@@ -1,0 +1,15 @@
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%}body{background:#1b1c1f;display:grid;place-items:center;font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+#pod{--a:#eceef0;--b:#b9bdc2;--w:#fff;--t:#7d8288;width:min(360px,100%,52dvh);min-width:280px;padding:20px 18px 30px;border-radius:38px;background:linear-gradient(105deg,var(--b),var(--a) 30%,var(--a) 68%,var(--b));box-shadow:inset 0 0 0 1px #ffffff80,0 24px 50px #0008}
+.preto{--a:#3b3d41!important;--b:#17181a!important;--w:#222326!important;--t:#eee!important}.rosa{--a:#f4b6c8!important;--b:#d9809c!important}.azul{--a:#a9cdea!important;--b:#5f93bd!important}
+#scr{aspect-ratio:4/3.3;background:#fff;color:#111;border:5px solid #111;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;padding:4px 8px;font-size:13px;background:linear-gradient(#fdfdfd,#c4c8ce);border-bottom:1px solid #888}
+#view{flex:1;overflow-y:auto}
+.row{display:flex;gap:6px;padding:6px 8px;cursor:pointer}.row span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;opacity:.7}
+.row.on{background:linear-gradient(#69b7f5,#1a6fd1);color:#fff}
+.np{padding:10px;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:space-between}.np img,.np .cv{height:44%;aspect-ratio:1;margin:auto;object-fit:cover;background:#dde;display:grid;place-items:center;font-size:42px}
+.np p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}input[type=range]{width:100%;accent-color:#1a6fd1}.tm{display:flex;justify-content:space-between;font-size:12px}
+#wheel{position:relative;width:78%;aspect-ratio:1;margin:24px auto 0;border-radius:50%;background:var(--w);color:var(--t);touch-action:none;box-shadow:inset 0 0 0 1px #0002;cursor:pointer}
+#wheel b{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+#ok{position:absolute;inset:32%;border:0;border-radius:50%;background:linear-gradient(var(--b),var(--a));touch-action:none}
+#ok:focus-visible{outline:3px solid #1a6fd1}
