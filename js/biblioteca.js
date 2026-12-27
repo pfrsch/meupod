@@ -15,13 +15,15 @@ const listas=()=>[{name:'Todas as músicas',ids:musicas().map(t=>t.id)},{name:'F
 let aberta=null;
 const bt=(txt,fn,pai=C,cls='')=>{const b=document.createElement('button');b.innerHTML=txt;b.className=cls;b.onclick=fn;pai.append(b);return b};
 const capa=l=>{const c=l.cover||l.ids.map(byId).find(t=>t?.cover)?.cover;return c?`<img class="cv2" src="${urlDe(c)}" alt="">`:'<div class="cv2">♫</div>'};
-function tela(){C.textContent='';
+function tela(){C.textContent='';D.style.background=aberta?.cor?`linear-gradient(${aberta.cor},#101114 55%)`:'';
  if(!aberta){bt('✕ Fechar',()=>D.close());C.insertAdjacentHTML('beforeend','<h2>Playlists</h2><div id="lg"></div>');
-  for(const l of listas())bt(capa(l)+`${esc(l.name)}<br><small>${l.ids.length} músicas</small>`,()=>{aberta=l;tela()},$('#lg'));
+  for(const l of listas())bt(capa(l)+`${esc(l.name)}<br><small>${l.ids.length} músicas</small>`,()=>{aberta=l;tela()},$('#lg')).style.background=l.cor||'';
+  bt('<div class="cv2">＋</div>Nova playlist',()=>{const n=(prompt('Nome da playlist')||'').trim();if(!n)return;const p={id:Date.now(),name:n,ids:[]};P.push(p);putP(p);aberta=p;tela()},$('#lg'));
   return}
  const l=aberta,ids=l.ids.filter(byId);
- bt('‹ Voltar',()=>{aberta=null;tela()});C.insertAdjacentHTML('beforeend',`<div style="width:55%;margin:12px auto">${capa(l)}</div><h2>${esc(l.name)}</h2>`);
+ bt('‹ Voltar',()=>{aberta=null;tela()},C,'volta');C.insertAdjacentHTML('beforeend',`<div style="width:55%;margin:12px auto">${capa(l)}</div><h2>${esc(l.name)}</h2>`);
  const tocar=(sh,id)=>{if(!ids.length)return;S.sh=sh;playList(ids,id);mini()};
+ if(l.id)editorPlaylist(l,C,bt,tela);
  bt('▶ Tocar',()=>tocar(0));C.append(' ');bt('⇄ Aleatório',()=>tocar(1));C.insertAdjacentHTML('beforeend','<p></p>');
  for(const id of ids){const t=byId(id);bt(`${esc(t.title)}<br><small>${esc(t.artist)}</small>`,()=>tocar(S.sh,id),C,'fx'+(cur()===t?' on':''))}}
 function mini(){const t=cur();$('#ln').textContent=t?t.title+' · '+t.artist:'Nada tocando';$('#l2').textContent=au.paused?'▶':'❚❚'}
@@ -34,7 +36,7 @@ const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.re
 async function salvar(){try{
  const partes=[];let pos=0;const guarda=b=>{if(!b)return null;partes.push(b);const r=[pos,b.size,b.type];pos+=b.size;return r};
  const idx={tracks:T.map(t=>({...t,blob:guarda(t.blob),cover:guarda(t.cover)})),playlists:P.map(p=>({...p,cover:guarda(p.cover)})),
-  dados:Object.fromEntries(['meupod','meupod_x','meupod_e'].map(k=>[k,localStorage[k]||null]))};
+  dados:Object.fromEntries(['meupod','meupod_x','meupod_e','meupod_w'].map(k=>[k,localStorage[k]||null]))};
  const json=new Blob([JSON.stringify(idx)]),arq=new Blob(['MEUPOD1\n',String(json.size).padStart(10,'0'),json,...partes]);
  const d=new Date(),nome=`meupod-${d.toISOString().slice(0,19).replace(/\D/g,'')}.meupod`;
  if(window.Capacitor?.isNativePlatform()){const F=Capacitor.Plugins.Filesystem,o={path:'MeuPod/'+nome,directory:'DOCUMENTS'},M=2097152;
@@ -60,4 +62,39 @@ const q=document.createElement('button');q.className='bt';q.ariaLabel=q.title='P
 q.onclick=()=>{aberta=null;tela();mini();D.showModal()};$('#bar').append(q);
 IC.unshift(['Salvar backup','⤓','#1f9466'],['Restaurar backup','⤒','#2f7fe0']);
 const ajustes=AJUSTES.items;AJUSTES.items=()=>[...ajustes(),{...row('Salvar backup',salvar),val:localStorage.meupod_bk||'nunca'},row('Restaurar backup',()=>$('#bk').click())];
+})();
+
+/* Personalização das playlists */
+function editorPlaylist(l,C,bt,tela){
+ const box=document.createElement('div');box.className='ed';C.append(box);
+ bt('🖼 Capa',()=>imagem(f=>{l.cover=f;putP(l);tela()}),box);
+ bt('✎ Nome',()=>{const n=(prompt('Nome da playlist',l.name)||'').trim();if(n){l.name=n;putP(l);tela()}},box);
+ bt('☑ Músicas',()=>{C.textContent='';bt('✓ Pronto',tela);
+  for(const t of T.filter(t=>!t.v))bt((l.ids.includes(t.id)?'☑ ':'☐ ')+esc(t.title),function(){l.ids=l.ids.includes(t.id)?l.ids.filter(x=>x!==t.id):[...l.ids,t.id];putP(l);this.textContent=(l.ids.includes(t.id)?'☑ ':'☐ ')+t.title},C,'fx')},box);
+ bt('✕ Apagar',()=>{if(!confirm('Apagar "'+l.name+'"? As músicas continuam salvas.'))return;P.splice(P.indexOf(l),1);tx('p',s=>s.delete(l.id));C.querySelector('.volta').click()},box);
+ const cores=document.createElement('div');cores.className='ed';C.append(cores);
+ const usar=c=>{l.cor=c;putP(l);tela()};
+ for(const c of['','#e0447f','#e0602a','#d9a400','#1f9466','#2f7fe0','#7652c9','#c4213a']){const b=bt('',()=>usar(c),cores,'bola');b.style.background=c||'#555';b.ariaLabel=c?'Cor '+c:'Cor padrão'}
+ const i=document.createElement('input');i.type='color';i.value=l.cor||'#2f7fe0';i.ariaLabel='Outra cor';i.onchange=()=>usar(i.value);cores.append(i)}
+
+/* Papel de parede e gradiente da tela do iPod */
+(()=>{
+let W={wp:'',v:.6};try{Object.assign(W,JSON.parse(localStorage.meupod_w||'{}'))}catch(e){}
+document.head.insertAdjacentHTML('beforeend',`<style>
+body #scr.wp{--veu:rgba(255,255,255,var(--v));background:linear-gradient(var(--veu),var(--veu)),var(--wp) center/cover}body.dk #scr.wp{--veu:rgba(12,13,16,var(--v))}
+#scr.wp .row:not(.on){text-shadow:0 0 6px var(--veu)}
+#wps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#wps button,#wps label{aspect-ratio:3/4;border-radius:14px;display:grid;place-items:center;font-size:12px;padding:0;cursor:pointer;border:1px solid #fff4}
+.wl{display:flex;gap:10px;align-items:center;margin-top:12px}.wl input[type=range]{flex:1}
+.ed{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}#lib .ed .bola{width:30px;height:30px;padding:0;border:2px solid #fff8}.ed input{width:34px;height:34px;border:0;background:none}</style>`);
+function aplicar(){const s=$('#scr');s.classList.toggle('wp',!!W.wp);s.style.setProperty('--wp',W.wp||'none');s.style.setProperty('--v',W.v)}
+function guardar(){aplicar();try{localStorage.meupod_w=JSON.stringify(W)}catch(e){alert('Imagem grande demais para salvar.')}}
+const grad=(a,b)=>`linear-gradient(160deg,${a},${b})`;
+const h=document.createElement('div');h.innerHTML='<h3>Tela do iPod</h3><div id="wps"></div><div class="wl">Gradiente <input type="color" id="g1" value="#ff9a9e" aria-label="Cor 1"><input type="color" id="g2" value="#8ec5fc" aria-label="Cor 2"></div><label class="wl">Suavizar <input type="range" id="wv" min="0.35" max="0.85" step="0.05"></label>';
+$('#dp').append(h);
+const G=$('#wps'),op=(txt,wp)=>{const b=document.createElement('button');b.textContent=txt;if(wp){b.style.background=wp;b.ariaLabel='Fundo'}b.onclick=()=>{W.wp=wp;guardar()};G.append(b)};
+op('Nenhum','');for(const[a,b]of[['#ff9a9e','#fecfef'],['#a18cd1','#fbc2eb'],['#84fab0','#8fd3f4'],['#f6d365','#fda085'],['#30cfd0','#330867'],['#0f2027','#2c5364']])op('',grad(a,b));
+const f=document.createElement('label');f.textContent='＋ Foto';G.append(f);
+f.onclick=()=>imagem(async file=>{const im=await createImageBitmap(file),k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);W.wp=`url(${c.toDataURL('image/jpeg',.82)})`;guardar()});
+$('#g1').oninput=$('#g2').oninput=()=>{W.wp=grad($('#g1').value,$('#g2').value);guardar()};
+$('#wv').value=W.v;$('#wv').oninput=e=>{W.v=+e.target.value;guardar()};aplicar();
 })();
