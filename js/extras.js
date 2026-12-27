@@ -15,7 +15,7 @@ async function autorais(){
    if(a.capa){const c=await fetch(a.capa);if(c.ok)t.cover=await c.blob()}
    await tx('t',s=>s.put(t));T.push(t)}catch(e){}}
  draw()}
-const menuAutorais=()=>go({title:'Músicas Autorais',items:()=>{const l=T.filter(t=>t.aut);return l.length?l.map(t=>row(t.title,()=>playList(l.map(x=>x.id),t.id),t.artist,()=>options(t))):[row('Em breve',()=>back(),'Nenhuma música autoral ainda')]}});
+const menuAutorais=()=>go({title:'Músicas victciv',items:()=>{const l=T.filter(t=>t.aut);return l.length?l.map(t=>row(t.title,()=>playList(l.map(x=>x.id),t.id),t.artist,()=>options(t))):[row('Em breve',()=>back(),'Nenhuma música autoral ainda')]}});
 
 const cheia=document.createElement('button');cheia.className='bt';cheia.textContent='Tela cheia';
 cheia.onclick=()=>vd.requestFullscreen?vd.requestFullscreen():vd.webkitEnterFullscreen?.();$('#vx').before(cheia);
