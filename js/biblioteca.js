@@ -98,3 +98,54 @@ f.onclick=()=>imagem(async file=>{const im=await createImageBitmap(file),k=Math.
 $('#g1').oninput=$('#g2').oninput=()=>{W.wp=grad($('#g1').value,$('#g2').value);guardar()};
 $('#wv').value=W.v;$('#wv').oninput=e=>{W.v=+e.target.value;guardar()};aplicar();
 })();
+
+/* Tela de reprodução, vidro e acessibilidade */
+(()=>{
+document.head.insertAdjacentHTML('beforeend',`<style>
+#scr{isolation:isolate}
+body #scr:not(.wp){background:linear-gradient(160deg,var(--a),var(--b))}
+#scr header{background:#ffffffb8;color:#111;-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid #fff8}
+body.dk #scr header{background:#14151ab8;color:#fff;border-color:#fff2}
+#view .row{background:#ffffffc2;color:#111;border:1px solid #fff9;margin-bottom:4px;transition:background .18s,transform .18s}
+body.dk #view .row{background:#15161cb8;color:#fff;border-color:#ffffff24}
+body #view .row.on{background:var(--hl,#1565c0)!important;color:#fff;border-color:#fff8;transform:scale(.985);text-shadow:none}
+#view .row:focus-visible,#bar .bt:focus-visible,#lib button:focus-visible{outline:3px solid #ffbf00;outline-offset:-2px}
+#view .row>span{white-space:normal;overflow-wrap:anywhere}
+#bar{padding:2px 12px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff26;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}#bar .bt{opacity:.75}
+#scr.tocando::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--art,linear-gradient(160deg,var(--a),var(--b))) center/cover;filter:var(--fx,none)}
+#view .np{display:grid;grid-template-columns:40% 1fr;gap:10px;align-content:safe center;height:100%;overflow:auto;text-align:left;color:#fff;padding:10px}
+#view .np>img,#view .np>.cv{width:100%;height:auto;aspect-ratio:1;margin:0;align-self:center;border-radius:12px;box-shadow:0 8px 20px #0007}
+#view .np>.cv{background:#ffffff38;border:1px solid #fff6;color:#fff}
+#view .np>div{background:#000000a6;border:1px solid #ffffff3d;border-radius:14px;padding:9px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);min-width:0;align-self:center}
+#view .np>div:last-child{grid-column:1/-1}
+#view .np p{white-space:normal;overflow-wrap:anywhere;line-height:1.25;margin-bottom:4px}#view .np p:first-child{font-size:17px}#view .np small{font-size:13px}
+#view .np{grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:8px}#view .np>div:not(.cv):not(:last-child){max-height:100%;overflow:auto;padding:8px}#view .np>div:last-child{padding:2px 9px 4px}
+#view .np p:first-child{font-size:15px}#view .np p{margin-bottom:2px}#view .np small{font-size:12px}
+#lib progress{appearance:none;-webkit-appearance:none;border:0;background:#ffffff1a}#lib progress::-webkit-progress-bar{background:#ffffff1a}#lib progress::-webkit-progress-value{background:#1ed760}
+</style>`);
+const scr=$('#scr');
+function enfeitar(){
+ const np=V.querySelector('.np'),t=cur();scr.classList.toggle('tocando',!!np);
+ scr.style.setProperty('--art',np&&cvUrl?`linear-gradient(#0005,#0005),url("${cvUrl}")`:'linear-gradient(160deg,var(--a),var(--b))');
+ scr.style.setProperty('--fx',np&&cvUrl?'blur(16px) saturate(1.4)':'none');
+ if(np&&t&&!np.querySelector('.alb'))np.querySelector('div p:last-child')?.insertAdjacentHTML('beforebegin',`<p class="alb"><small>${esc(t.album)}</small></p>`);
+ V.querySelectorAll('.row').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button')})}
+new MutationObserver(enfeitar).observe(V,{childList:true});
+V.addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();r.click()}});
+enfeitar();
+})();
+
+/* Widget do Android e menu em vidro claro */
+(()=>{
+const W=window.Capacitor?.isNativePlatform?.()&&Capacitor.Plugins.Widget;
+if(W)for(const e of['play','pause','loadstart'])au.addEventListener(e,()=>{const t=cur();if(t)W.set({title:t.title,artist:t.artist,playing:!au.paused})});
+document.head.insertAdjacentHTML('beforeend',`<style>
+#view .row{background:#ffffff52;border:1px solid #ffffff8c;box-shadow:inset 0 1px 0 #ffffff80;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:0 0 5px #fff}
+body.dk #view .row,#scr.escuro #view .row{background:#ffffff14;border-color:#ffffff33;box-shadow:inset 0 1px 0 #ffffff1f;color:#fff;text-shadow:0 1px 3px #000}
+body.dk #scr.wp #view .row{background:#0003}</style>`);
+const scr=$('#scr'),pod=$('#pod');
+const medir=()=>{const h=getComputedStyle(pod).getPropertyValue('--a').trim().match(/^#(\w\w)(\w\w)(\w\w)$/);
+ scr.classList.toggle('escuro',!scr.classList.contains('wp')&&!!h&&(.3*parseInt(h[1],16)+.6*parseInt(h[2],16)+.1*parseInt(h[3],16))<110)};
+new MutationObserver(medir).observe(pod,{attributes:true,attributeFilter:['class','style']});
+new MutationObserver(medir).observe(V,{childList:true});medir();
+})();
